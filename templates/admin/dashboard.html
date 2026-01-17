@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/members">Members</a>
+    <a href="/admin/profile">Edit Profile</a>
+    <a href="/admin/logout-confirm">Logout</a>
+</nav>
+
+
+<header class="page-header">
+    <h1>Admin Dashboard</h1>
+</header>
+
+<section class="impact">
+    <div class="impact-box">
+        <h2>{{ member_count }}</h2>
+        <p>Members</p>
+    </div>
+    <div class="impact-box">
+        <h2>{{ trees }}</h2>
+        <p>Trees Planted</p>
+    </div>
+    <div class="impact-box">
+        <h2>{{ plastic }}</h2>
+        <p>Plastic Collected (kg)</p>
+    </div>
+    <div class="impact-box">
+        <h2>{{ funds }}</h2>
+        <p>Funds Utilised (₹)</p>
+    </div>
+</section>
+
+</body>
+</html>

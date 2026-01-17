@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Member</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/members">Members</a>
+    <a href="/admin/profile">Edit Profile</a>
+</nav>
+
+<header class="page-header">
+    <h1>Confirm Deletion</h1>
+</header>
+
+<section class="membership-section">
+    <div class="membership-form" style="text-align:center;">
+
+        <p>
+            Are you sure you want to delete the member:
+        </p>
+
+        <h3>{{ member.name }}</h3>
+        <p>{{ member.phone }} • {{ member.location }}</p>
+
+        <form method="POST" action="/admin/members/delete/{{ member.id }}">
+            <button type="submit" style="background:#c62828;">
+                Yes, Delete Member
+            </button>
+        </form>
+
+        <br>
+
+        <a href="/admin/members" class="cta-button">
+            Cancel
+        </a>
+
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Member</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/members">Members</a>
+    <a href="/admin/profile">Edit Profile</a>
+    <a href="/admin/logout-confirm">Logout</a>
+</nav>
+
+<header class="page-header">
+    <h1>Edit Member Details</h1>
+</header>
+
+<section class="membership-section">
+    <form method="POST" class="membership-form">
+
+        {% if success %}
+            <p style="color:green;">{{ success }}</p>
+        {% endif %}
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ member.name }}" required>
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ member.location }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ member.phone }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ member.email }}">
+
+        <label>Interest</label>
+        <select name="interest">
+            <option {{ 'selected' if member.interest == 'Tree Plantation' }}>Tree Plantation</option>
+            <option {{ 'selected' if member.interest == 'Plastic & Waste Cleanup' }}>Plastic & Waste Cleanup</option>
+            <option {{ 'selected' if member.interest == 'Environmental Awareness' }}>Environmental Awareness</option>
+            <option {{ 'selected' if member.interest == 'Documentation / Media' }}>Documentation / Media</option>
+            <option {{ 'selected' if member.interest == 'General Volunteer' }}>General Volunteer</option>
+        </select>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+</section>
+
+</body>
+</html>

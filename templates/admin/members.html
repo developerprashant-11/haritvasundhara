@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Members</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/members">Members</a>
+    <a href="/admin/profile">Edit Profile</a>
+    <a href="/admin/logout-confirm">Logout</a>
+</nav>
+
+
+<header class="page-header">
+    <h1>Registered Members</h1>
+</header>
+
+<section class="activity-ledger">
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Interest</th>
+            <th>Date</th>
+            <th>Actions</th>
+
+        </tr>
+
+        {% for m in members %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ m.name }}</td>
+            <td>{{ m.location }}</td>
+            <td>{{ m.phone }}</td>
+            <td>{{ m.email or "-" }}</td>
+            <td>{{ m.interest }}</td>
+            <td>{{ m.joined_on.strftime('%d %b %Y') }}</td>
+            <td>
+                <a href="/admin/members/edit/{{ m.id }}">Edit</a> |
+                <a href="/admin/members/delete-confirm/{{ m.id }}" style="color:red;">
+                    Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+
+</body>
+</html>

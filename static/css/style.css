@@ -1,0 +1,422 @@
+/* =====================================================
+   GLOBAL RESET & BASE
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Arial", sans-serif;
+    background: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+nav {
+    background: #1b5e20;
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================================
+   HERO SECTION (LANDING PAGE)
+   ===================================================== */
+
+.hero {
+    background:
+        linear-gradient(
+            rgba(27, 94, 32, 0.75),
+            rgba(27, 94, 32, 0.85)
+        ),
+        url("../images/forest.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 44px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.initiative-line {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.philosophy-line {
+    font-size: 20px;
+    font-style: italic;
+    margin-top: 10px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+/* =====================================================
+   PAGE HEADERS
+   ===================================================== */
+
+.page-header {
+    background: #e8f5e9;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.page-header h1 {
+    color: #1b5e20;
+    margin-bottom: 10px;
+}
+
+/* =====================================================
+   IMPACT COUNTERS
+   ===================================================== */
+
+.impact {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px 20px;
+    background: #e8f5e9;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.impact-box {
+    margin: 15px;
+}
+
+.impact-box h2 {
+    font-size: 36px;
+    color: #1b5e20;
+}
+
+.impact-box p {
+    font-size: 15px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* =====================================================
+   WHAT WE DO
+   ===================================================== */
+
+.what-we-do {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.what-we-do h2 {
+    color: #1b5e20;
+    margin-bottom: 30px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.action {
+    width: 300px;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.action h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+/* =====================================================
+   CALL TO ACTION
+   ===================================================== */
+
+.cta {
+    background: #1b5e20;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 30px;
+    background: white;
+    color: #1b5e20;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+}
+
+/* =====================================================
+   MISSION & TRUST SECTIONS
+   ===================================================== */
+
+.mission,
+.trust,
+.transparency-intro,
+.membership-intro {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+    color: #2e7d32;
+}
+
+.trust {
+    background: #f1f8e9;
+    font-style: italic;
+}
+
+/* =====================================================
+   ACTIVITIES PAGE
+   ===================================================== */
+
+.activities {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.activity-card {
+    width: 320px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.activity-card h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.activity-note {
+    font-size: 14px;
+    color: #555;
+}
+
+/* =====================================================
+   DONATION PAGE
+   ===================================================== */
+
+.donate-section {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.donate-box {
+    width: 320px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.donate-box h2 {
+    color: #1b5e20;
+}
+
+.donation-amounts {
+    display: flex;
+    flex-wrap: wrap;              /* 🔑 allows wrapping */
+    gap: 10px;                    /* spacing between items */
+    justify-content: center;      /* keeps it balanced */
+    margin: 15px 0;
+}
+
+
+.donation-amounts span {
+    background: #e8f5e9;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.upi-id {
+    font-size: 18px;
+    color: #1b5e20;
+}
+
+/* =====================================================
+   MEMBERSHIP FORM
+   ===================================================== */
+
+.membership-section {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.membership-form {
+    width: 420px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.membership-form label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+.membership-form input,
+.membership-form select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 12px 0;
+}
+
+.membership-form button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* =====================================================
+   TRANSPARENCY LEDGER
+   ===================================================== */
+
+.ledger-section {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.ledger-box {
+    width: 300px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.balance {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2e7d32;
+    text-align: center;
+}
+
+.activity-ledger {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.activity-ledger table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.activity-ledger th,
+.activity-ledger td {
+    border: 1px solid #c8e6c9;
+    padding: 12px;
+}
+
+.activity-ledger th {
+    background: #e8f5e9;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.site-footer {
+    background: #0f3d1f;
+    color: #e8f5e9;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.site-footer h3 {
+    margin-bottom: 10px;
+}
+
+.footer-tagline {
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.footer-note {
+    max-width: 700px;
+    margin: auto;
+    font-size: 14px;
+}
+
+.site-footer hr {
+    margin: 25px auto;
+    width: 60%;
+    border: none;
+    border-top: 1px solid #2e7d32;
+}
+
+.footer-copy {
+    font-size: 13px;
+    color: #a5d6a7;
+}
+
+/* =====================================================
+   RESPONSIVE (BASIC)
+   ===================================================== */
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .action,
+    .activity-card,
+    .donate-box,
+    .membership-form {
+        width: 90%;
+    }
+}

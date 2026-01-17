@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Members | HaritVasundhara Foundation</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/admin/members">Members</a>
+</nav>
+
+<header class="page-header">
+    <h1>Registered Members</h1>
+    <p>Community members who have joined HaritVasundhara Foundation</p>
+</header>
+
+<section class="activity-ledger">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Interest</th>
+                <th>Joined On</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in members %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ member.name }}</td>
+                <td>{{ member.location }}</td>
+                <td>{{ member.phone }}</td>
+                <td>{{ member.email or "-" }}</td>
+                <td>{{ member.interest }}</td>
+                <td>{{ member.joined_on.strftime('%d %b %Y') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<footer class="site-footer">
+    <p class="footer-copy">
+        © 2026 HaritVasundhara Foundation • Internal Admin View
+    </p>
+</footer>
+
+</body>
+</html>

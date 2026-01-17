@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Membership | HaritVasundhara Foundation</title>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<nav>
+    <a href="/">Home</a>
+    <a href="/membership">Membership</a>
+    <a href="/donate">Contribute</a>
+    <a href="/activities">Activities</a>
+    <a href="/transparency">Transparency</a>
+</nav>
+
+<!-- ================= PAGE HEADER ================= -->
+<header class="page-header">
+    <h1>Become a Member</h1>
+    <p>Join hands to protect and restore our environment</p>
+</header>
+
+<!-- ================= MEMBERSHIP INTRO ================= -->
+<section class="membership-intro">
+    <p>
+        HaritVasundhara Foundation is a community-driven, non-profit initiative.
+        Our members are volunteers, learners, and caretakers of the Earth who believe
+        that sustainability begins with everyday responsibility.
+    </p>
+</section>
+
+<!-- ================= MEMBERSHIP FORM ================= -->
+<section class="membership-section">
+
+    <form class="membership-form" method="POST" action="/membership">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required>
+
+        <label for="location">Village / City</label>
+        <input type="text" id="location" name="location" placeholder="Your location" required>
+
+        <label for="phone">Phone Number (WhatsApp)</label>
+        <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required>
+
+        <label for="email">Email (optional)</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com">
+
+        <label for="interest">How would you like to contribute?</label>
+        <select id="interest" name="interest">
+            <option>Tree Plantation</option>
+            <option>Plastic & Waste Cleanup</option>
+            <option>Environmental Awareness</option>
+            <option>Documentation / Media</option>
+            <option>General Volunteer</option>
+        </select>
+
+        <label class="checkbox-label">
+            <input type="checkbox" required>
+            I commit to responsible, ethical, and peaceful environmental action
+        </label>
+
+        <button type="submit">Join HaritVasundhara</button>
+
+    </form>
+
+</section>
+
+<!-- ================= VALUES SECTION ================= -->
+<section class="membership-values">
+    <h2>What Membership Means</h2>
+    <ul>
+        <li>🌱 Acting responsibly towards nature</li>
+        <li>🤝 Participating in community-led initiatives</li>
+        <li>🔍 Supporting transparency and honesty</li>
+        <li>🌍 Thinking long-term for the Earth</li>
+    </ul>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <div class="footer-content">
+        <h3>HaritVasundhara Foundation</h3>
+
+        <p class="footer-tagline">
+            “Where care for the Earth becomes a way of life.”
+        </p>
+
+        <p class="footer-note">
+            A non-profit initiative rooted in sustainability, transparency,
+            and collective responsibility.
+        </p>
+
+        <hr>
+
+        <p class="footer-copy">
+            © 2026 HaritVasundhara Foundation • Growing together 🌿
+        </p>
+    </div>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
