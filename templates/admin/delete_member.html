@@ -1,42 +1,203 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Delete Member</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <title>Delete Member | Admin</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===============================
+           BASE
+           =============================== */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===============================
+           NAVBAR
+           =============================== */
+
+        nav {
+            background: #1b5e20;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===============================
+           PAGE HEADER
+           =============================== */
+
+        .page-header {
+            background: #e8f5e9;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1b5e20;
+        }
+
+        /* ===============================
+           CONFIRM SECTION
+           =============================== */
+
+        .admin-form {
+            padding: 80px 20px;
+        }
+
+        .confirm-card {
+            max-width: 520px;
+            margin: auto;
+            background: white;
+            padding: 42px;
+            border-radius: 22px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .confirm-text {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .confirm-name {
+            margin: 14px 0 6px;
+            font-size: 1.2rem;
+            color: #1b5e20;
+            font-weight: 700;
+        }
+
+        .confirm-meta {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 28px;
+        }
+
+        /* ===============================
+           ACTION BUTTONS
+           =============================== */
+
+        .confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-danger {
+            padding: 12px 20px;
+            background: #e53935;
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-danger:hover {
+            background: #c62828;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            padding: 12px 20px;
+            background: #e0e0e0;
+            color: #333;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #d5d5d5;
+            transform: translateY(-1px);
+        }
+
+        /* ===============================
+           RESPONSIVE
+           =============================== */
+
+        @media (max-width: 480px) {
+            .confirm-card {
+                padding: 28px;
+            }
+
+            .confirm-actions {
+                flex-direction: column;
+            }
+
+            .btn-danger,
+            .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
 
+<!-- ================= NAV ================= -->
 <nav>
     <a href="/admin/dashboard">Dashboard</a>
     <a href="/admin/members">Members</a>
     <a href="/admin/profile">Edit Profile</a>
 </nav>
 
+<!-- ================= HEADER ================= -->
 <header class="page-header">
-    <h1>Confirm Deletion</h1>
+    <h1>Confirm Member Deletion</h1>
 </header>
 
-<section class="membership-section">
-    <div class="membership-form" style="text-align:center;">
+<!-- ================= CONFIRM CARD ================= -->
+<section class="admin-form">
+    <div class="confirm-card">
 
-        <p>
-            Are you sure you want to delete the member:
+        <p class="confirm-text">
+            Are you sure you want to permanently delete this member?
         </p>
 
-        <h3>{{ member.name }}</h3>
-        <p>{{ member.phone }} • {{ member.location }}</p>
+        <div class="confirm-name">
+            {{ member.name }}
+        </div>
 
-        <form method="POST" action="/admin/members/delete/{{ member.id }}">
-            <button type="submit" style="background:#c62828;">
+        <div class="confirm-meta">
+            {{ member.phone }} • {{ member.location }}
+        </div>
+
+        <form method="POST"
+              action="/admin/members/delete/{{ member.id }}"
+              class="confirm-actions">
+
+            <button type="submit" class="btn-danger">
                 Yes, Delete Member
             </button>
+
+            <a href="/admin/members" class="btn-secondary">
+                Cancel
+            </a>
+
         </form>
-
-        <br>
-
-        <a href="/admin/members" class="cta-button">
-            Cancel
-        </a>
 
     </div>
 </section>

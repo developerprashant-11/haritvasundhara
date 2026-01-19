@@ -4,14 +4,195 @@
     <meta charset="UTF-8">
     <title>Activities | HaritVasundhara Foundation</title>
 
-    <!-- Main Styles -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===============================
+           BASE
+           =============================== */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===============================
+           NAVBAR
+           =============================== */
+
+        nav {
+            background: #1b5e20;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===============================
+           PAGE HEADER
+           =============================== */
+
+        .page-header {
+            background: linear-gradient(
+                rgba(232,245,233,0.95),
+                rgba(232,245,233,0.95)
+            );
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1b5e20;
+            font-size: 2rem;
+        }
+
+        .page-header p {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* ===============================
+           ACTIVITIES GRID
+           =============================== */
+
+        .activities {
+            padding: 60px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 26px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+        }
+
+        .activity-card h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #1b5e20;
+            font-size: 1.15rem;
+        }
+
+        .activity-card p {
+            margin: 6px 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .activity-card strong {
+            color: #2e7d32;
+        }
+
+        .activity-note {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: #444;
+            background: #f1f8e9;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        /* ===============================
+           TRUST / TRANSPARENCY
+           =============================== */
+
+        .trust {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #2e7d32;
+            background: #e8f5e9;
+            border-radius: 18px;
+        }
+
+        /* ===============================
+           FOOTER
+           =============================== */
+
+        .site-footer {
+            background: #0f3d1f;
+            color: #e8f5e9;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .site-footer h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .footer-note {
+            max-width: 700px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .site-footer hr {
+            margin: 25px auto;
+            width: 60%;
+            border: none;
+            border-top: 1px solid #2e7d32;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: #a5d6a7;
+        }
+
+        /* ===============================
+           RESPONSIVE
+           =============================== */
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 6px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<!-- ================= NAVIGATION ================= -->
+<!-- ================= NAV ================= -->
 <nav>
     <a href="/">Home</a>
     <a href="/membership">Membership</a>
@@ -20,42 +201,53 @@
     <a href="/transparency">Transparency</a>
 </nav>
 
-<!-- ================= PAGE HEADER ================= -->
+<!-- ================= HEADER ================= -->
 <header class="page-header">
     <h1>Our Activities</h1>
     <p>Action backed by transparency and community participation</p>
 </header>
 
-<!-- ================= ACTIVITIES SECTION ================= -->
+<!-- ================= ACTIVITIES ================= -->
 <section class="activities">
 
-    <div class="activity-card">
-        <h3>🧹 Plastic Cleaning Drive</h3>
-        <p><strong>Date:</strong> 12 January 2026</p>
-        <p><strong>Location:</strong> Community Roadside Area</p>
-        <p><strong>Plastic Collected:</strong> 18 kg</p>
-        <p class="activity-note">
-            Volunteers came together to remove plastic waste from public spaces,
-            preventing soil and water pollution.
-        </p>
-    </div>
+    {% if activities %}
+        {% for activity in activities %}
+        <div class="activity-card">
 
-    <div class="activity-card">
-        <h3>🌱 Tree Plantation Drive</h3>
-        <p><strong>Date:</strong> 5 January 2026</p>
-        <p><strong>Location:</strong> Village Open Land</p>
-        <p><strong>Trees Planted:</strong> 15</p>
-        <p class="activity-note">
-            Native saplings were planted with a focus on long-term care
-            and environmental suitability.
-        </p>
-    </div>
+            <h3>{{ activity.title }}</h3>
 
-    <!-- You can copy this block to add more activities later -->
+            <p>
+                <strong>Date:</strong>
+                {{ activity.date.strftime('%d %B %Y') }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ activity.location }}
+            </p>
+
+            {% if activity.metric_label %}
+            <p>
+                <strong>{{ activity.metric_label }}:</strong>
+                {{ activity.metric_value }}
+            </p>
+            {% endif %}
+
+            <div class="activity-note">
+                {{ activity.description }}
+            </div>
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="grid-column: 1 / -1; text-align: center; color: gray;">
+            No activities have been recorded yet.
+        </p>
+    {% endif %}
 
 </section>
 
-<!-- ================= TRANSPARENCY NOTE ================= -->
+<!-- ================= TRUST ================= -->
 <section class="trust">
     <p>
         Every activity conducted by HaritVasundhara Foundation is documented,
@@ -65,28 +257,23 @@
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
-    <div class="footer-content">
-        <h3>HaritVasundhara Foundation</h3>
+    <h3>HaritVasundhara Foundation</h3>
 
-        <p class="footer-tagline">
-            “Where care for the Earth becomes a way of life.”
-        </p>
+    <p class="footer-tagline">
+        “Where care for the Earth becomes a way of life.”
+    </p>
 
-        <p class="footer-note">
-            A non-profit initiative focused on environmental sustainability,
-            community participation, and transparent action.
-        </p>
+    <p class="footer-note">
+        A non-profit initiative focused on environmental sustainability,
+        community participation, and transparent action.
+    </p>
 
-        <hr>
+    <hr>
 
-        <p class="footer-copy">
-            © 2026 HaritVasundhara Foundation • Protecting Earth Together 🌍
-        </p>
-    </div>
+    <p class="footer-copy">
+        © 2026 HaritVasundhara Foundation • Protecting Earth Together 🌍
+    </p>
 </footer>
-
-<!-- ================= SCRIPTS ================= -->
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

@@ -1,13 +1,14 @@
 import os
 from datetime import datetime, timedelta
-
+from flask_migrate import Migrate
 from flask import Flask, render_template, request, redirect, url_for, session
 from config import Config
-from models import db, Member, Admin
+from models import db, Member, Admin, ImpactStats, Activity, Initiative, FundLedger
 
 app = Flask(__name__)
 app.config.from_object(Config)
 db.init_app(app)
+migrate = Migrate(app, db)
 
 DEFAULT_ADMIN_PASSWORD = os.environ.get("ADMIN_BOOTSTRAP_PASSWORD")
 
@@ -24,10 +25,28 @@ with app.app_context():
         db.session.add(admin)
         db.session.commit()
 
+    if not ImpactStats.query.first():
+        stats = ImpactStats(
+            trees_planted=15,
+            plastic_collected=18,
+            active_volunteers=12,
+            funds_utilised=1000
+        )
+        db.session.add(stats)
+        db.session.commit()
+
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    stats = ImpactStats.query.first()
+    initiatives = Initiative.query.order_by(Initiative.id.asc()).all()
+    return render_template(
+        "index.html",
+        stats=stats,
+        initiatives=initiatives
+    )
+
+
 
 
 @app.route("/membership", methods=["GET", "POST"])
@@ -52,14 +71,32 @@ def donate():
     return render_template("donate.html")
 
 
+
 @app.route("/activities")
-def activities():
-    return render_template("activities.html")
+def public_activities():
+    activity_list = Activity.query.order_by(Activity.date.desc()).all()
+    return render_template("activities.html", activities=activity_list)
+
 
 
 @app.route("/transparency")
 def transparency():
-    return render_template("transparency.html")
+    funds = FundLedger.query.order_by(FundLedger.date.desc()).all()
+    activities = Activity.query.order_by(Activity.date.desc()).all()
+
+    total_received = sum(f.amount for f in funds if f.amount > 0)
+    total_spent = abs(sum(f.amount for f in funds if f.amount < 0))
+    balance = total_received - total_spent
+
+    return render_template(
+        "transparency.html",
+        funds=funds,
+        activities=activities,
+        total_received=total_received,
+        total_spent=total_spent,
+        balance=balance
+    )
+
 
 
 MAX_ATTEMPTS = 5
@@ -106,20 +143,212 @@ def admin_login():
     return render_template("admin/login.html", error=error)
 
 
-@app.route("/admin/dashboard")
+@app.route("/admin/dashboard", methods=["GET", "POST"])
 def admin_dashboard():
     if not session.get("admin_logged_in"):
         return redirect(url_for("admin_login"))
 
+    stats = ImpactStats.query.first()
     member_count = Member.query.count()
+
+    if request.method == "POST":
+        stats.trees_planted = int(request.form["trees"])
+        stats.plastic_collected = int(request.form["plastic"])
+        stats.active_volunteers = int(request.form["volunteers"])
+        stats.funds_utilised = int(request.form["funds"])
+
+        db.session.commit()
+
+        return redirect(url_for("admin_dashboard"))
 
     return render_template(
         "admin/dashboard.html",
         member_count=member_count,
-        trees=15,
-        plastic=18,
-        funds=1000
+        stats=stats
     )
+
+
+@app.route("/admin/activities")
+def admin_activities():
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+
+    activities = Activity.query.order_by(Activity.date.desc()).all()
+    return render_template("admin/activities.html", activities=activities)
+
+
+@app.route("/admin/activities/add", methods=["GET", "POST"])
+def admin_add_activity():
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+
+    if request.method == "POST":
+        activity = Activity(
+            title=request.form["title"],
+            date=datetime.strptime(request.form["date"], "%Y-%m-%d"),
+            location=request.form["location"],
+            metric_label=request.form.get("metric_label"),
+            metric_value=request.form.get("metric_value"),
+            description=request.form["description"]
+        )
+        db.session.add(activity)
+        db.session.commit()
+        return redirect(url_for("admin_activities"))
+
+    return render_template("admin/add_activity.html")
+
+
+@app.route("/admin/activities/edit/<int:activity_id>", methods=["GET", "POST"])
+def admin_edit_activity(activity_id):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+
+    activity = Activity.query.get_or_404(activity_id)
+
+    if request.method == "POST":
+        activity.title = request.form["title"]
+        activity.date = datetime.strptime(request.form["date"], "%Y-%m-%d")
+        activity.location = request.form["location"]
+        activity.metric_label = request.form.get("metric_label")
+        activity.metric_value = request.form.get("metric_value")
+        activity.description = request.form["description"]
+
+        db.session.commit()
+        return redirect(url_for("admin_activities"))
+
+    return render_template("admin/edit_activity.html", activity=activity)
+
+
+@app.route("/admin/activities/delete/<int:activity_id>")
+def admin_delete_activity_confirm(activity_id):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+
+    activity = Activity.query.get_or_404(activity_id)
+    return render_template("admin/delete_activity.html", activity=activity)
+
+
+@app.route("/admin/activities/delete/<int:activity_id>", methods=["POST"])
+def admin_delete_activity(activity_id):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+
+    activity = Activity.query.get_or_404(activity_id)
+    db.session.delete(activity)
+    db.session.commit()
+
+    return redirect(url_for("admin_activities"))
+
+
+@app.route("/admin/initiatives")
+def admin_initiatives():
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+
+    initiatives = Initiative.query.all()
+    return render_template("admin/initiatives.html", initiatives=initiatives)
+
+
+@app.route("/admin/initiatives/add", methods=["GET", "POST"])
+def add_initiative():
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+    if request.method == "POST":
+        initiative = Initiative(
+            title=request.form["title"],
+            icon=request.form["icon"],
+            description=request.form["description"]
+        )
+        db.session.add(initiative)
+        db.session.commit()
+        return redirect("/admin/initiatives")
+
+    return render_template("admin/add_initiative.html")
+
+@app.route("/admin/initiatives/edit/<int:id>", methods=["GET", "POST"])
+def edit_initiative(id):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+    initiative = Initiative.query.get_or_404(id)
+
+    if request.method == "POST":
+        initiative.title = request.form["title"]
+        initiative.icon = request.form["icon"]
+        initiative.description = request.form["description"]
+        db.session.commit()
+        return redirect("/admin/initiatives")
+
+    return render_template("admin/edit_initiative.html", initiative=initiative)
+
+
+@app.route("/admin/initiatives/delete/<int:id>")
+def delete_initiative_confirm(id):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+
+    initiative = Initiative.query.get_or_404(id)
+    return render_template("admin/delete_initiative.html", initiative=initiative)
+
+
+@app.route("/admin/initiatives/delete/<int:id>", methods=["POST"])
+def delete_initiative(id):
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+
+    initiative = Initiative.query.get_or_404(id)
+    db.session.delete(initiative)
+    db.session.commit()
+    return redirect(url_for("admin_initiatives"))
+
+
+
+@app.route("/admin/funds")
+def admin_funds():
+    if not session.get("admin_logged_in"):
+        return redirect(url_for("admin_login"))
+
+    funds = FundLedger.query.order_by(FundLedger.date.desc()).all()
+    return render_template("admin/funds.html", funds=funds)
+
+
+@app.route("/admin/funds/add", methods=["POST"])
+def add_fund():
+    entry = FundLedger(
+        date=datetime.strptime(request.form["date"], "%Y-%m-%d"),
+        description=request.form["description"],
+        amount=int(request.form["amount"])
+    )
+    db.session.add(entry)
+    db.session.commit()
+    return redirect("/admin/funds")
+
+
+@app.route("/admin/funds/edit/<int:id>", methods=["GET", "POST"])
+def edit_fund(id):
+    fund = FundLedger.query.get_or_404(id)
+
+    if request.method == "POST":
+        fund.date = datetime.strptime(request.form["date"], "%Y-%m-%d")
+        fund.description = request.form["description"]
+        fund.amount = int(request.form["amount"])
+        db.session.commit()
+        return redirect("/admin/funds")
+
+    return render_template("admin/edit_fund.html", fund=fund)
+
+
+@app.route("/admin/funds/delete/<int:id>", methods=["GET", "POST"])
+def delete_fund(id):
+    fund = FundLedger.query.get_or_404(id)
+
+    if request.method == "POST":
+        db.session.delete(fund)
+        db.session.commit()
+        return redirect("/admin/funds")
+
+    return render_template("admin/delete_fund.html", fund=fund)
+
+
 
 
 @app.route("/admin/members")

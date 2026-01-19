@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Initiative</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* SAME STYLE AS ADD PAGE (INTENTIONALLY) */
+body { font-family: Arial; background:#eef5ee; margin:0; }
+nav { background:#1b5e20; padding:14px; text-align:center; }
+nav a { color:white; margin:0 12px; font-weight:bold; }
+
+.page-header { background:#e8f5e9; padding:50px; text-align:center; }
+.page-header h1 { color:#1b5e20; }
+
+.form-card {
+    max-width:600px;
+    margin:40px auto;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.1);
+}
+
+label { font-weight:bold; color:#2e7d32; }
+input, textarea {
+    width:100%;
+    padding:12px;
+    margin:8px 0 20px;
+    border-radius:10px;
+    border:1px solid #c8e6c9;
+}
+
+.actions { display:flex; gap:12px; }
+.btn-primary { background:#2e7d32; color:white; padding:12px 20px; border:none; border-radius:10px; }
+.btn-secondary { background:#ddd; padding:12px 20px; border-radius:10px; text-decoration:none; }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/initiatives">Initiatives</a>
+</nav>
+
+<header class="page-header">
+    <h1>Edit Initiative</h1>
+</header>
+
+<div class="form-card">
+<form method="POST">
+    <label>Title</label>
+    <input name="title" value="{{ initiative.title }}" required>
+
+    <label>Icon</label>
+    <input name="icon" value="{{ initiative.icon }}">
+
+    <label>Description</label>
+    <textarea name="description">{{ initiative.description }}</textarea>
+
+    <div class="actions">
+        <button class="btn-primary">Update</button>
+        <a href="/admin/initiatives" class="btn-secondary">Cancel</a>
+    </div>
+</form>
+</div>
+
+</body>
+</html>

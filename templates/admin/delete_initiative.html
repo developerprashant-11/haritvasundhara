@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delete Initiative | Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== BASE ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef5ee;
+    color: #333;
+}
+
+/* ===== NAV ===== */
+nav {
+    background: #1b5e20;
+    padding: 14px;
+    text-align: center;
+}
+nav a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ===== HEADER ===== */
+.page-header {
+    background: #e8f5e9;
+    padding: 50px 20px;
+    text-align: center;
+}
+.page-header h1 {
+    color: #1b5e20;
+    margin-bottom: 8px;
+}
+
+/* ===== CONFIRM CARD ===== */
+.confirm-wrapper {
+    padding: 40px 20px;
+}
+
+.confirm-card {
+    max-width: 520px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+/* Text */
+.confirm-text {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.confirm-title {
+    margin: 18px 0;
+    font-size: 1.25rem;
+    color: #1b5e20;
+}
+
+.confirm-desc {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Delete */
+.btn-danger {
+    background: #e53935;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-danger:hover {
+    background: #c62828;
+}
+
+/* Cancel */
+.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+    padding: 12px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.btn-secondary:hover {
+    background: #d5d5d5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .confirm-actions {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/initiatives">Initiatives</a>
+    <a href="/admin/members">Members</a>
+    <a href="/admin/logout-confirm">Logout</a>
+</nav>
+
+<header class="page-header">
+    <h1>Delete Initiative</h1>
+    <p>This action cannot be undone</p>
+</header>
+
+<section class="confirm-wrapper">
+    <div class="confirm-card">
+
+        <p class="confirm-text">
+            Are you sure you want to permanently delete this initiative?
+        </p>
+
+        <h3 class="confirm-title">
+            {{ initiative.icon }} {{ initiative.title }}
+        </h3>
+
+        <p class="confirm-desc">
+            This will remove it from the homepage “What We Do” section.
+        </p>
+
+        <form method="POST" class="confirm-actions">
+            <button type="submit" class="btn-danger">
+                Yes, Delete
+            </button>
+
+            <a href="/admin/initiatives" class="btn-secondary">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</section>
+
+</body>
+</html>

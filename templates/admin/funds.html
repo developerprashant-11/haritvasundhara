@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Funds | Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7f6;
+    color: #333;
+}
+
+/* NAV */
+nav {
+    background: #1b5e20;
+    padding: 14px;
+    text-align: center;
+}
+nav a {
+    color: white;
+    margin: 0 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* HEADER */
+.page-header {
+    background: #e8f5e9;
+    padding: 50px 20px;
+    text-align: center;
+}
+.page-header h1 {
+    color: #1b5e20;
+}
+
+/* LAYOUT */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* FORM */
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    margin-bottom: 40px;
+}
+.form-card h2 {
+    margin-top: 0;
+    color: #1b5e20;
+}
+.form-card label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+.form-card input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1px solid #c8e6c9;
+}
+.form-card button {
+    margin-top: 20px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+th {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+.actions a {
+    margin-right: 10px;
+    font-weight: bold;
+    text-decoration: none;
+}
+.edit { color: #1b5e20; }
+.delete { color: #c62828; }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/funds">Funds</a>
+    <a href="/admin/logout-confirm">Logout</a>
+</nav>
+
+<header class="page-header">
+    <h1>Manage Funds</h1>
+    <p>Add income and expenses transparently</p>
+</header>
+
+<div class="container">
+
+    <!-- ADD ENTRY -->
+    <div class="form-card">
+        <h2>Add Fund Entry</h2>
+        <form method="POST" action="/admin/funds/add">
+            <label>Date</label>
+            <input type="date" name="date" required>
+
+            <label>Description</label>
+            <input type="text" name="description" required>
+
+            <label>Amount (₹)</label>
+            <input type="number" name="amount" required>
+            <small>Use negative value for spending</small>
+
+            <button type="submit">Add Entry</button>
+        </form>
+    </div>
+
+    <!-- LEDGER -->
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Actions</th>
+        </tr>
+        {% for f in funds %}
+        <tr>
+            <td>{{ f.date.strftime('%d %b %Y') }}</td>
+            <td>{{ f.description }}</td>
+            <td>{{ f.amount }}</td>
+            <td class="actions">
+                <a href="/admin/funds/edit/{{ f.id }}" class="edit">Edit</a>
+                <a href="/admin/funds/delete/{{ f.id }}" class="delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

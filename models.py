@@ -39,3 +39,51 @@ class Admin(db.Model):
             return True
         return False
 
+
+
+class ImpactStats(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+    trees_planted = db.Column(db.Integer, default=0)
+    plastic_collected = db.Column(db.Integer, default=0)
+    active_volunteers = db.Column(db.Integer, default=0)
+    funds_utilised = db.Column(db.Integer, default=0)
+
+    updated_on = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class Activity(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+    title = db.Column(db.String(120), nullable=False)
+    date = db.Column(db.Date, nullable=False)
+    location = db.Column(db.String(200), nullable=False)
+
+    metric_label = db.Column(db.String(100))  
+    metric_value = db.Column(db.String(50))
+
+    description = db.Column(db.Text, nullable=False)
+
+    created_on = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f"<Activity {self.title}>"
+    
+
+class Initiative(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+    title = db.Column(db.String(120), nullable=False)
+    icon = db.Column(db.String(10), nullable=True)   # emoji
+    description = db.Column(db.Text, nullable=False)
+
+    is_active = db.Column(db.Boolean, default=True)
+    created_on = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class FundLedger(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    date = db.Column(db.Date, nullable=False, default=datetime.utcnow)
+    description = db.Column(db.String(200), nullable=False)
+    amount = db.Column(db.Integer, nullable=False)  # +ve = received, -ve = spent
+

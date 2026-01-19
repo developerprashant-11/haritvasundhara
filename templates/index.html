@@ -4,14 +4,251 @@
     <meta charset="UTF-8">
     <title>HaritVasundhara Foundation</title>
 
-    <!-- Main Styles -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===============================
+           BASE
+           =============================== */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===============================
+           NAVBAR
+           =============================== */
+        nav {
+            background: #1b5e20;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===============================
+           HERO
+           =============================== */
+        .hero {
+            background:
+                linear-gradient(rgba(27,94,32,0.75), rgba(27,94,32,0.85)),
+                url("{{ url_for('static', filename='images/forest.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 110px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .initiative-line {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .philosophy-line {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-top: 12px;
+        }
+
+        /* ===============================
+           IMPACT
+           =============================== */
+        .impact {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .impact-box {
+            background: white;
+            padding: 28px 20px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .impact-box h2 {
+            margin: 0;
+            font-size: 2.3rem;
+            color: #1b5e20;
+        }
+
+        .impact-box p {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        /* ===============================
+           WHAT WE DO
+           =============================== */
+        .what-we-do {
+            background: #ffffff;
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .what-we-do h2 {
+            color: #1b5e20;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+        }
+
+        .actions {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 26px;
+        }
+
+        .action {
+            background: #f1f8e9;
+            padding: 26px;
+            border-radius: 18px;
+        }
+
+        .action h3 {
+            margin-top: 0;
+            color: #1b5e20;
+        }
+
+        .action p {
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        /* ===============================
+           CTA
+           =============================== */
+        .cta {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .cta h2 {
+            margin-top: 0;
+            font-size: 1.9rem;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 14px auto 28px;
+            font-size: 1rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: #1b5e20;
+            padding: 14px 34px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        /* ===============================
+           MISSION
+           =============================== */
+        .mission {
+            max-width: 900px;
+            margin: 70px auto;
+            padding: 30px 20px;
+            background: #e8f5e9;
+            text-align: center;
+            border-radius: 20px;
+            color: #2e7d32;
+            font-size: 1rem;
+        }
+
+        /* ===============================
+           FOOTER
+           =============================== */
+        .site-footer {
+            background: #0f3d1f;
+            color: #e8f5e9;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .site-footer h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .footer-note {
+            max-width: 700px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .footer-transparency {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #c8e6c9;
+        }
+
+        .site-footer hr {
+            margin: 25px auto;
+            width: 60%;
+            border: none;
+            border-top: 1px solid #2e7d32;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: #a5d6a7;
+        }
+
+        /* ===============================
+           RESPONSIVE
+           =============================== */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 6px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<!-- ================= NAVIGATION ================= -->
+<!-- ================= NAV ================= -->
 <nav>
     <a href="/">Home</a>
     <a href="/membership">Membership</a>
@@ -20,12 +257,12 @@
     <a href="/transparency">Transparency</a>
 </nav>
 
-<!-- ================= HERO SECTION ================= -->
+<!-- ================= HERO ================= -->
 <header class="hero">
     <h1>HaritVasundhara Foundation</h1>
 
     <p class="initiative-line">
-        An initiative by HaritVasundhara Foundation
+        “An Initiative by Volunteers for Nature”
     </p>
 
     <p class="philosophy-line">
@@ -33,25 +270,25 @@
     </p>
 </header>
 
-<!-- ================= IMPACT SECTION ================= -->
+<!-- ================= IMPACT ================= -->
 <section class="impact">
     <div class="impact-box">
-        <h2 id="trees">15</h2>
+        <h2>{{ stats.trees_planted }}</h2>
         <p>🌳 Trees Planted</p>
     </div>
 
     <div class="impact-box">
-        <h2 id="plastic">18</h2>
+        <h2>{{ stats.plastic_collected }}</h2>
         <p>🧹 Plastic Collected (kg)</p>
     </div>
 
     <div class="impact-box">
-        <h2>12</h2>
+        <h2>{{ stats.active_volunteers }}</h2>
         <p>🤝 Active Volunteers</p>
     </div>
 
     <div class="impact-box">
-        <h2 id="funds">1000</h2>
+        <h2>{{ stats.funds_utilised }}</h2>
         <p>💚 Funds Utilised (₹)</p>
     </div>
 </section>
@@ -61,33 +298,17 @@
     <h2>What We Do</h2>
 
     <div class="actions">
+        {% for i in initiatives %}
         <div class="action">
-            <h3>🌱 Tree Plantation</h3>
-            <p>
-                We plant native and sustainable trees with community participation,
-                ensuring long-term care and survival.
-            </p>
+            <h3>{{ i.icon }} {{ i.title }}</h3>
+            <p>{{ i.description }}</p>
         </div>
-
-        <div class="action">
-            <h3>🧹 Plastic & Waste Cleanup</h3>
-            <p>
-                Regular plastic cleaning drives to protect soil, water bodies,
-                and public spaces from pollution.
-            </p>
-        </div>
-
-        <div class="action">
-            <h3>☀️ Sustainable Awareness</h3>
-            <p>
-                Promoting responsible living, clean energy awareness,
-                and environmental accountability.
-            </p>
-        </div>
+        {% endfor %}
     </div>
 </section>
 
-<!-- ================= CALL TO ACTION ================= -->
+
+<!-- ================= CTA ================= -->
 <section class="cta">
     <h2>Be a Part of the Change</h2>
     <p>
@@ -100,42 +321,35 @@
     </a>
 </section>
 
-<!-- ================= MISSION STATEMENT ================= -->
+<!-- ================= MISSION ================= -->
 <section class="mission">
-    <p>
-        A non-profit initiative dedicated to building a cleaner and greener Earth
-        through community participation and transparent action.
-    </p>
+    A non-profit initiative dedicated to building a cleaner and greener Earth
+    through community participation and transparent action.
 </section>
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
-    <div class="footer-content">
-        <h3>HaritVasundhara Foundation</h3>
+    <h3>HaritVasundhara Foundation</h3>
 
-        <p class="footer-tagline">
-            “Where care for the Earth becomes a way of life.”
-        </p>
+    <p class="footer-tagline">
+        “Where care for the Earth becomes a way of life.”
+    </p>
 
-        <p class="footer-note">
-            A community-driven, non-profit initiative focused on sustainability,
-            environmental responsibility, and transparent action.
-        </p>
+    <p class="footer-note">
+        A community-driven, non-profit initiative focused on sustainability,
+        environmental responsibility, and transparent action.
+    </p>
 
-        <p class="footer-transparency">
-            Every contribution and every activity is publicly accounted for.
-        </p>
+    <p class="footer-transparency">
+        Every contribution and every activity is publicly accounted for.
+    </p>
 
-        <hr>
+    <hr>
 
-        <p class="footer-copy">
-            © 2026 HaritVasundhara Foundation • Built with care for the Earth 🌱
-        </p>
-    </div>
+    <p class="footer-copy">
+        © 2026 HaritVasundhara Foundation • Built with care for the Earth 🌱
+    </p>
 </footer>
-
-<!-- ================= SCRIPTS ================= -->
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

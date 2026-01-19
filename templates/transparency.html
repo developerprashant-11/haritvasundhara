@@ -1,17 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Transparency | HaritVasundhara Foundation</title>
+<meta charset="UTF-8">
+<title>Transparency | HaritVasundhara Foundation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Main Styles -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7f6;
+    color: #333;
+}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* NAV */
+nav {
+    background: #1b5e20;
+    padding: 14px;
+    text-align: center;
+}
+nav a {
+    color: white;
+    margin: 0 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* HEADER */
+.page-header {
+    background: #e8f5e9;
+    padding: 60px 20px;
+    text-align: center;
+}
+.page-header h1 {
+    color: #1b5e20;
+}
+
+/* SUMMARY CARDS */
+.summary {
+    max-width: 1000px;
+    margin: 50px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    padding: 0 20px;
+}
+.summary-card {
+    background: white;
+    padding: 26px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+.summary-card h2 {
+    margin: 0;
+    color: #1b5e20;
+    font-size: 1.9rem;
+}
+.summary-card p {
+    margin-top: 8px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* TABLES */
+.section {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+.section h2 {
+    color: #1b5e20;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+}
+th {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+tr:last-child td { border-bottom: none; }
+
+/* FOOTER */
+footer {
+    background: #0f3d1f;
+    color: #e8f5e9;
+    padding: 40px 20px;
+    text-align: center;
+}
+</style>
 </head>
+
 <body>
 
-<!-- ================= NAVIGATION ================= -->
 <nav>
     <a href="/">Home</a>
     <a href="/membership">Membership</a>
@@ -20,109 +114,74 @@
     <a href="/transparency">Transparency</a>
 </nav>
 
-<!-- ================= PAGE HEADER ================= -->
 <header class="page-header">
-    <h1>Transparency & Public Ledger</h1>
-    <p>Every rupee. Every action. Open to all.</p>
+    <h1>Transparency & Public Records</h1>
+    <p>Every rupee and every activity is openly documented</p>
 </header>
 
-<!-- ================= TRANSPARENCY INTRO ================= -->
-<section class="transparency-intro">
-    <p>
-        HaritVasundhara Foundation believes that trust is built through openness.
-        All contributions received and all expenses made are recorded and shared
-        publicly for anyone to review.
-    </p>
+<!-- FINANCIAL SUMMARY -->
+<section class="summary">
+    <div class="summary-card">
+        <h2>₹{{ total_received }}</h2>
+        <p>Funds Received</p>
+    </div>
+    <div class="summary-card">
+        <h2>₹{{ total_spent }}</h2>
+        <p>Funds Utilised</p>
+    </div>
+    <div class="summary-card">
+        <h2>₹{{ balance }}</h2>
+        <p>Current Balance</p>
+    </div>
 </section>
 
-<!-- ================= FINANCIAL LEDGER ================= -->
-<section class="ledger-section">
-
-    <div class="ledger-box">
-        <h2>Funds Received</h2>
-        <ul>
-            <li>Community contributions (₹10–₹50) – ₹800</li>
-            <li>Local supporters – ₹200</li>
-        </ul>
-    </div>
-
-    <div class="ledger-box">
-        <h2>Funds Utilised</h2>
-        <ul>
-            <li>Tree saplings & soil – ₹700</li>
-            <li>Cleaning gloves & bags – ₹300</li>
-        </ul>
-    </div>
-
-    <div class="ledger-box highlight">
-        <h2>Current Balance</h2>
-        <p class="balance">₹500</p>
-    </div>
-
-</section>
-
-<!-- ================= ACTIVITY TRANSPARENCY ================= -->
-<section class="activity-ledger">
-    <h2>Activity Record</h2>
-
+<!-- FUND LEDGER -->
+<section class="section">
+    <h2>Financial Ledger</h2>
     <table>
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Activity</th>
-                <th>Outcome</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>12 Jan 2026</td>
-                <td>Plastic Cleaning Drive</td>
-                <td>18 kg plastic collected</td>
-            </tr>
-            <tr>
-                <td>05 Jan 2026</td>
-                <td>Tree Plantation Drive</td>
-                <td>15 trees planted</td>
-            </tr>
-        </tbody>
+        <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Amount (₹)</th>
+        </tr>
+        {% for f in funds %}
+        <tr>
+            <td>{{ f.date.strftime('%d %b %Y') }}</td>
+            <td>{{ f.description }}</td>
+            <td>{{ f.amount }}</td>
+        </tr>
+        {% endfor %}
     </table>
 </section>
 
-<!-- ================= TRANSPARENCY STATEMENT ================= -->
-<section class="trust">
-    <p>
-        This page is updated regularly and reflects our honest efforts.
-        If you have questions or suggestions, we welcome dialogue.
-    </p>
-    <p>
-        Transparency is not an obligation — it is our responsibility.
-    </p>
+<!-- ACTIVITY RECORD -->
+<section class="section">
+    <h2>Activity Records</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Activity</th>
+            <th>Outcome</th>
+        </tr>
+        {% for a in activities %}
+        <tr>
+            <td>{{ a.date.strftime('%d %b %Y') }}</td>
+            <td>{{ a.title }}</td>
+            <td>
+                {% if a.metric_label %}
+                    {{ a.metric_value }} {{ a.metric_label }}
+                {% else %}
+                    {{ a.description }}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
 </section>
 
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-    <div class="footer-content">
-        <h3>HaritVasundhara Foundation</h3>
-
-        <p class="footer-tagline">
-            “Where care for the Earth becomes a way of life.”
-        </p>
-
-        <p class="footer-note">
-            A non-profit initiative committed to sustainability,
-            community action, and public accountability.
-        </p>
-
-        <hr>
-
-        <p class="footer-copy">
-            © 2026 HaritVasundhara Foundation • Transparency builds trust 🌱
-        </p>
-    </div>
+<footer>
+    © 2026 HaritVasundhara Foundation • Radical Transparency 🌱
 </footer>
-
-<!-- ================= SCRIPTS ================= -->
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

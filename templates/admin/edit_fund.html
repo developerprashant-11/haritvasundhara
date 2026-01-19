@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Fund Entry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body { font-family: Arial; background: #f4f7f6; margin: 0; }
+nav { background: #1b5e20; padding: 14px; text-align: center; }
+nav a { color: white; margin: 0 12px; font-weight: bold; }
+.form-card {
+    max-width: 500px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+label { display: block; margin-top: 14px; font-weight: bold; color: #2e7d32; }
+input { width: 100%; padding: 12px; margin-top: 6px; border-radius: 10px; border: 1px solid #c8e6c9; }
+button {
+    margin-top: 20px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/admin/funds">Back</a>
+</nav>
+
+<div class="form-card">
+    <h2>Edit Fund Entry</h2>
+    <form method="POST">
+        <label>Date</label>
+        <input type="date" name="date" value="{{ fund.date.strftime('%Y-%m-%d') }}" required>
+
+        <label>Description</label>
+        <input type="text" name="description" value="{{ fund.description }}" required>
+
+        <label>Amount</label>
+        <input type="number" name="amount" value="{{ fund.amount }}" required>
+
+        <button type="submit">Update</button>
+    </form>
+</div>
+
+</body>
+</html>
+

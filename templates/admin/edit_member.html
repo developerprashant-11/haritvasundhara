@@ -1,11 +1,162 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Edit Member</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <title>Edit Member | Admin</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===============================
+           BASE
+           =============================== */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===============================
+           NAVBAR
+           =============================== */
+
+        nav {
+            background: #1b5e20;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===============================
+           PAGE HEADER
+           =============================== */
+
+        .page-header {
+            background: #e8f5e9;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1b5e20;
+        }
+
+        /* ===============================
+           FORM SECTION
+           =============================== */
+
+        .admin-form {
+            padding: 60px 20px 80px;
+        }
+
+        .form-card {
+            max-width: 620px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.1);
+        }
+
+        /* ===============================
+           SUCCESS MESSAGE
+           =============================== */
+
+        .success-msg {
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border-left: 4px solid #2e7d32;
+        }
+
+        /* ===============================
+           FORM LAYOUT
+           =============================== */
+
+        .form-card form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .form-card label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .form-card input,
+        .form-card select {
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            border: 1px solid #c8e6c9;
+            width: 100%;
+        }
+
+        .form-card input:focus,
+        .form-card select:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46,125,50,0.15);
+        }
+
+        /* ===============================
+           BUTTON
+           =============================== */
+
+        .form-card button {
+            margin-top: 10px;
+            padding: 14px;
+            background: #2e7d32;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .form-card button:hover {
+            background: #1b5e20;
+            transform: translateY(-1px);
+        }
+
+        /* ===============================
+           RESPONSIVE
+           =============================== */
+
+        @media (max-width: 480px) {
+            .form-card {
+                padding: 28px;
+            }
+        }
+    </style>
 </head>
 <body>
 
+<!-- ================= NAV ================= -->
 <nav>
     <a href="/admin/dashboard">Dashboard</a>
     <a href="/admin/members">Members</a>
@@ -13,41 +164,61 @@
     <a href="/admin/logout-confirm">Logout</a>
 </nav>
 
+<!-- ================= HEADER ================= -->
 <header class="page-header">
     <h1>Edit Member Details</h1>
 </header>
 
-<section class="membership-section">
-    <form method="POST" class="membership-form">
+<!-- ================= FORM ================= -->
+<section class="admin-form">
+    <div class="form-card">
 
         {% if success %}
-            <p style="color:green;">{{ success }}</p>
+            <div class="success-msg">
+                {{ success }}
+            </div>
         {% endif %}
 
-        <label>Name</label>
-        <input type="text" name="name" value="{{ member.name }}" required>
+        <form method="POST">
 
-        <label>Location</label>
-        <input type="text" name="location" value="{{ member.location }}" required>
+            <label>Name</label>
+            <input type="text" name="name" value="{{ member.name }}" required>
 
-        <label>Phone</label>
-        <input type="text" name="phone" value="{{ member.phone }}" required>
+            <label>Location</label>
+            <input type="text" name="location" value="{{ member.location }}" required>
 
-        <label>Email</label>
-        <input type="email" name="email" value="{{ member.email }}">
+            <label>Phone</label>
+            <input type="text" name="phone" value="{{ member.phone }}" required>
 
-        <label>Interest</label>
-        <select name="interest">
-            <option {{ 'selected' if member.interest == 'Tree Plantation' }}>Tree Plantation</option>
-            <option {{ 'selected' if member.interest == 'Plastic & Waste Cleanup' }}>Plastic & Waste Cleanup</option>
-            <option {{ 'selected' if member.interest == 'Environmental Awareness' }}>Environmental Awareness</option>
-            <option {{ 'selected' if member.interest == 'Documentation / Media' }}>Documentation / Media</option>
-            <option {{ 'selected' if member.interest == 'General Volunteer' }}>General Volunteer</option>
-        </select>
+            <label>Email</label>
+            <input type="email" name="email" value="{{ member.email }}">
 
-        <button type="submit">Save Changes</button>
+            <label>Interest</label>
+            <select name="interest">
+                <option {{ 'selected' if member.interest == 'Tree Plantation' }}>
+                    Tree Plantation
+                </option>
+                <option {{ 'selected' if member.interest == 'Plastic & Waste Cleanup' }}>
+                    Plastic & Waste Cleanup
+                </option>
+                <option {{ 'selected' if member.interest == 'Environmental Awareness' }}>
+                    Environmental Awareness
+                </option>
+                <option {{ 'selected' if member.interest == 'Documentation / Media' }}>
+                    Documentation / Media
+                </option>
+                <option {{ 'selected' if member.interest == 'General Volunteer' }}>
+                    General Volunteer
+                </option>
+            </select>
 
-    </form>
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
 </section>
 
 </body>

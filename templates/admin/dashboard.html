@@ -1,40 +1,261 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | HaritVasundhara</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===============================
+           BASE
+           =============================== */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===============================
+           NAVBAR
+           =============================== */
+
+        nav {
+            background: #1b5e20;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #ffffff;
+            margin: 0 14px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===============================
+           PAGE HEADER
+           =============================== */
+
+        .page-header {
+            background: #e8f5e9;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1b5e20;
+        }
+
+        /* ===============================
+           IMPACT STATS
+           =============================== */
+
+        .impact {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 22px;
+        }
+
+        .impact-box {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 26px 18px;
+            text-align: center;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .impact-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 34px rgba(0,0,0,0.12);
+        }
+
+        .impact-box h2 {
+            margin: 0 0 6px;
+            font-size: 2.2rem;
+            color: #1b5e20;
+        }
+
+        .impact-box p {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c8e6c9, transparent);
+            margin: 60px auto;
+            width: 80%;
+        }
+
+        /* ===============================
+           UPDATE FORM
+           =============================== */
+
+        .admin-form {
+            max-width: 600px;
+            margin: 0 auto 80px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.1);
+        }
+
+        .admin-form h2 {
+            text-align: center;
+            color: #1b5e20;
+            margin-bottom: 26px;
+        }
+
+        .admin-form label {
+            display: block;
+            margin-top: 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #2e7d32;
+        }
+
+        .admin-form input {
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #c8e6c9;
+            font-size: 0.95rem;
+        }
+
+        .admin-form input:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46,125,50,0.15);
+        }
+
+        .admin-form button {
+            margin-top: 24px;
+            width: 100%;
+            padding: 14px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .admin-form button:hover {
+            background: #1b5e20;
+        }
+
+        .updated-note {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* ===============================
+           RESPONSIVE
+           =============================== */
+
+        @media (max-width: 600px) {
+            .admin-form {
+                padding: 28px;
+                margin: 0 16px 60px;
+            }
+        }
+    </style>
 </head>
 <body>
 
+<!-- ================= NAV ================= -->
 <nav>
     <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/activities">Activities</a>
+    <a href="/admin/initiatives">Initiatives</a>
     <a href="/admin/members">Members</a>
     <a href="/admin/profile">Edit Profile</a>
+    <a href="/admin/funds">Funds</a>
     <a href="/admin/logout-confirm">Logout</a>
 </nav>
 
-
+<!-- ================= HEADER ================= -->
 <header class="page-header">
     <h1>Admin Dashboard</h1>
 </header>
 
+<!-- ================= STATS ================= -->
 <section class="impact">
     <div class="impact-box">
         <h2>{{ member_count }}</h2>
         <p>Members</p>
     </div>
+
     <div class="impact-box">
-        <h2>{{ trees }}</h2>
-        <p>Trees Planted</p>
+        <h2>{{ stats.trees_planted }}</h2>
+        <p>🌳 Trees Planted</p>
     </div>
+
     <div class="impact-box">
-        <h2>{{ plastic }}</h2>
-        <p>Plastic Collected (kg)</p>
+        <h2>{{ stats.plastic_collected }}</h2>
+        <p>🧹 Plastic Collected (kg)</p>
     </div>
+
     <div class="impact-box">
-        <h2>{{ funds }}</h2>
-        <p>Funds Utilised (₹)</p>
+        <h2>{{ stats.active_volunteers }}</h2>
+        <p>🤝 Active Volunteers</p>
     </div>
+
+    <div class="impact-box">
+        <h2>{{ stats.funds_utilised }}</h2>
+        <p>💚 Funds Utilised (₹)</p>
+    </div>
+</section>
+
+<hr>
+
+<!-- ================= UPDATE FORM ================= -->
+<section class="admin-form">
+    <h2>Update Impact Metrics</h2>
+
+    <form method="POST">
+        <label for="trees">Trees Planted</label>
+        <input type="number" id="trees" name="trees" value="{{ stats.trees_planted }}" min="0" required>
+
+        <label for="plastic">Plastic Collected (kg)</label>
+        <input type="number" id="plastic" name="plastic" value="{{ stats.plastic_collected }}" min="0" required>
+
+        <label for="volunteers">Active Volunteers</label>
+        <input type="number" id="volunteers" name="volunteers" value="{{ stats.active_volunteers }}" min="0" required>
+
+        <label for="funds">Funds Utilised (₹)</label>
+        <input type="number" id="funds" name="funds" value="{{ stats.funds_utilised }}" min="0" required>
+
+        <button type="submit">Update Metrics</button>
+    </form>
+
+    <p class="updated-note">
+        Last updated: {{ stats.updated_on.strftime('%d %b %Y, %I:%M %p') }}
+    </p>
 </section>
 
 </body>

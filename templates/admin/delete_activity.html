@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Activity | Admin</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===============================
+           BASE
+           =============================== */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===============================
+           NAVBAR
+           =============================== */
+
+        nav {
+            background: #1b5e20;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===============================
+           PAGE HEADER
+           =============================== */
+
+        .page-header {
+            background: #e8f5e9;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1b5e20;
+        }
+
+        /* ===============================
+           CONFIRM SECTION
+           =============================== */
+
+        .admin-form {
+            padding: 80px 20px;
+        }
+
+        .confirm-card {
+            max-width: 520px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .confirm-text {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .confirm-title {
+            margin: 18px 0 30px;
+            color: #1b5e20;
+            font-size: 1.2rem;
+        }
+
+        /* ===============================
+           ACTION BUTTONS
+           =============================== */
+
+        .confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-danger {
+            padding: 12px 20px;
+            background: #e53935;
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-danger:hover {
+            background: #c62828;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            padding: 12px 20px;
+            background: #e0e0e0;
+            color: #333;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #d5d5d5;
+            transform: translateY(-1px);
+        }
+
+        /* ===============================
+           RESPONSIVE
+           =============================== */
+
+        @media (max-width: 480px) {
+            .confirm-card {
+                padding: 28px;
+            }
+
+            .confirm-actions {
+                flex-direction: column;
+            }
+
+            .btn-danger,
+            .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/activities">Activities</a>
+    <a href="/admin/members">Members</a>
+    <a href="/admin/profile">Edit Profile</a>
+    <a href="/admin/logout-confirm">Logout</a>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<header class="page-header">
+    <h1>Delete Activity</h1>
+</header>
+
+<!-- ================= CONFIRM CARD ================= -->
+<section class="admin-form">
+    <div class="confirm-card">
+
+        <p class="confirm-text">
+            Are you sure you want to delete the activity:
+        </p>
+
+        <h3 class="confirm-title">
+            {{ activity.title }}
+        </h3>
+
+        <form method="POST" class="confirm-actions">
+            <button type="submit" class="btn-danger">
+                Yes, Delete
+            </button>
+            <a href="/admin/activities" class="btn-secondary">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</section>
+
+</body>
+</html>

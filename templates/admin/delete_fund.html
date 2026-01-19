@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Delete Fund Entry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body { font-family: Arial; background: #f4f7f6; margin: 0; }
+nav { background: #1b5e20; padding: 14px; text-align: center; }
+nav a { color: white; font-weight: bold; }
+.confirm {
+    max-width: 500px;
+    margin: 80px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+button {
+    background: #c62828;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+.cancel {
+    display: inline-block;
+    margin-top: 14px;
+    color: #1b5e20;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/admin/funds">Back</a>
+</nav>
+
+<div class="confirm">
+    <h2>Delete Entry?</h2>
+    <p>{{ fund.description }}</p>
+    <p><strong>₹{{ fund.amount }}</strong></p>
+
+    <form method="POST">
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <a href="/admin/funds" class="cancel">Cancel</a>
+</div>
+
+</body>
+</html>

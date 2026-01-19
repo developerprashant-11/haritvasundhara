@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Activity | Admin</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===============================
+           BASE
+           =============================== */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===============================
+           NAVBAR
+           =============================== */
+
+        nav {
+            background: #1b5e20;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===============================
+           PAGE HEADER
+           =============================== */
+
+        .page-header {
+            background: #e8f5e9;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1b5e20;
+        }
+
+        /* ===============================
+           FORM SECTION
+           =============================== */
+
+        .admin-form {
+            padding: 60px 20px 80px;
+        }
+
+        .form-card {
+            max-width: 720px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.1);
+        }
+
+        /* ===============================
+           FORM LAYOUT
+           =============================== */
+
+        .form-card form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 22px;
+        }
+
+        .form-card label {
+            grid-column: span 2;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .form-card input,
+        .form-card textarea {
+            grid-column: span 2;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            border: 1px solid #c8e6c9;
+        }
+
+        .form-card input:focus,
+        .form-card textarea:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46,125,50,0.15);
+        }
+
+        .form-card textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ===============================
+           ACTION BUTTONS
+           =============================== */
+
+        .form-actions {
+            grid-column: span 2;
+            display: flex;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            padding: 12px 20px;
+            background: #2e7d32;
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            padding: 12px 20px;
+            background: #e0e0e0;
+            color: #333;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #d5d5d5;
+            transform: translateY(-1px);
+        }
+
+        /* ===============================
+           RESPONSIVE
+           =============================== */
+
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 28px;
+            }
+
+            .form-card form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card label,
+            .form-card input,
+            .form-card textarea,
+            .form-actions {
+                grid-column: span 1;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/activities">Activities</a>
+    <a href="/admin/members">Members</a>
+    <a href="/admin/profile">Edit Profile</a>
+    <a href="/admin/logout-confirm">Logout</a>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<header class="page-header">
+    <h1>Edit Activity</h1>
+</header>
+
+<!-- ================= FORM ================= -->
+<section class="admin-form">
+    <div class="form-card">
+
+        <form method="POST">
+
+            <label>Activity Title</label>
+            <input type="text" name="title" value="{{ activity.title }}" required>
+
+            <label>Date</label>
+            <input type="date" name="date" value="{{ activity.date.strftime('%Y-%m-%d') }}" required>
+
+            <label>Location</label>
+            <input type="text" name="location" value="{{ activity.location }}" required>
+
+            <label>Metric Label (optional)</label>
+            <input type="text" name="metric_label" value="{{ activity.metric_label or '' }}">
+
+            <label>Metric Value (optional)</label>
+            <input type="text" name="metric_value" value="{{ activity.metric_value or '' }}">
+
+            <label>Description</label>
+            <textarea name="description" required>{{ activity.description }}</textarea>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Update Activity
+                </button>
+                <a href="/admin/activities" class="btn-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+</body>
+</html>

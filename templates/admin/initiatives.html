@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manage Initiatives | Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== BASE ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7f6;
+    color: #333;
+}
+
+/* ===== NAV ===== */
+nav {
+    background: #1b5e20;
+    padding: 14px;
+    text-align: center;
+}
+nav a {
+    color: #fff;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover { text-decoration: underline; }
+
+/* ===== HEADER ===== */
+.page-header {
+    background: #e8f5e9;
+    padding: 50px 20px;
+    text-align: center;
+}
+.page-header h1 {
+    color: #1b5e20;
+    margin-bottom: 6px;
+}
+
+/* ===== ACTION BAR ===== */
+.admin-actions {
+    max-width: 900px;
+    margin: 30px auto 10px;
+    text-align: right;
+}
+.cta-button {
+    background: #2e7d32;
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ===== CARDS ===== */
+.admin-activity-list {
+    max-width: 900px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.admin-activity-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+.activity-info h3 {
+    margin: 0;
+    color: #1b5e20;
+}
+.activity-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* ===== BUTTONS ===== */
+.btn-edit {
+    background: #e8f5e9;
+    color: #1b5e20;
+    padding: 8px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.btn-delete {
+    background: #fdecea;
+    color: #c62828;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/initiatives">Initiatives</a>
+    <a href="/admin/members">Members</a>
+    <a href="/admin/logout-confirm">Logout</a>
+</nav>
+
+<header class="page-header">
+    <h1>Manage Initiatives</h1>
+    <p>Homepage “What We Do” cards</p>
+</header>
+
+<section class="admin-actions">
+    <a href="/admin/initiatives/add" class="cta-button">+ Add Initiative</a>
+</section>
+
+<section class="admin-activity-list">
+{% if initiatives %}
+{% for i in initiatives %}
+<div class="admin-activity-card">
+    <div class="activity-info">
+        <h3>{{ i.icon }} {{ i.title }}</h3>
+        <p>{{ i.description }}</p>
+    </div>
+    <div class="activity-actions">
+        <a href="/admin/initiatives/edit/{{ i.id }}" class="btn-edit">Edit</a>
+        <form method="POST" action="/admin/initiatives/delete/{{ i.id }}">
+            <button class="btn-delete">Delete</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<p style="text-align:center;color:gray;">No initiatives added yet.</p>
+{% endif %}
+</section>
+
+</body>
+</html>

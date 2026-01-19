@@ -3,53 +3,253 @@
 <head>
     <meta charset="UTF-8">
     <title>Edit Profile | Admin</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===============================
+           BASE
+           =============================== */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===============================
+           NAVBAR
+           =============================== */
+
+        nav {
+            background: #1b5e20;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===============================
+           PAGE HEADER
+           =============================== */
+
+        .page-header {
+            background: #e8f5e9;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: #1b5e20;
+        }
+
+        .page-header p {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* ===============================
+           FORM SECTION
+           =============================== */
+
+        .admin-form {
+            padding: 60px 20px 80px;
+        }
+
+        .form-card {
+            max-width: 620px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.1);
+        }
+
+        /* ===============================
+           ALERT MESSAGES
+           =============================== */
+
+        .error-msg {
+            background: #fdecea;
+            color: #c62828;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            border-left: 4px solid #e53935;
+        }
+
+        .success-msg {
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            border-left: 4px solid #2e7d32;
+        }
+
+        /* ===============================
+           FORM LAYOUT
+           =============================== */
+
+        .form-card form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .form-card label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .form-card input {
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            border: 1px solid #c8e6c9;
+        }
+
+        .form-card input:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46,125,50,0.15);
+        }
+
+        /* ===============================
+           DIVIDER & HELP TEXT
+           =============================== */
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                #c8e6c9,
+                transparent
+            );
+            margin: 10px 0;
+        }
+
+        .helper-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        /* ===============================
+           BUTTON
+           =============================== */
+
+        .form-card button {
+            margin-top: 10px;
+            padding: 14px;
+            background: #2e7d32;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .form-card button:hover {
+            background: #1b5e20;
+            transform: translateY(-1px);
+        }
+
+        /* ===============================
+           RESPONSIVE
+           =============================== */
+
+        @media (max-width: 480px) {
+            .form-card {
+                padding: 28px;
+            }
+        }
+    </style>
 </head>
 <body>
 
+<!-- ================= NAV ================= -->
 <nav>
     <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/activities">Activities</a>
+    <a href="/admin/initiatives">Initiatives</a>
     <a href="/admin/members">Members</a>
     <a href="/admin/profile">Edit Profile</a>
+    <a href="/admin/funds">Funds</a>
     <a href="/admin/logout-confirm">Logout</a>
 </nav>
 
+<!-- ================= HEADER ================= -->
 <header class="page-header">
     <h1>Edit Admin Profile</h1>
     <p>Update your login details securely</p>
 </header>
 
-<section class="membership-section">
-    <form method="POST" class="membership-form">
+<!-- ================= FORM ================= -->
+<section class="admin-form">
+    <div class="form-card">
 
         {% if error %}
-            <p style="color:red;">{{ error }}</p>
+            <div class="error-msg">
+                {{ error }}
+            </div>
         {% endif %}
 
         {% if success %}
-            <p style="color:green;">{{ success }}</p>
+            <div class="success-msg">
+                {{ success }}
+            </div>
         {% endif %}
 
-        <label>Username</label>
-        <input type="text" name="username" value="{{ admin.username }}" required>
+        <form method="POST">
 
-        <label>Current Password</label>
-        <input type="password" name="current_password" required>
+            <label>Username</label>
+            <input type="text" name="username" value="{{ admin.username }}" required>
 
-        <hr>
+            <label>Current Password</label>
+            <input type="password" name="current_password" required>
 
-        <p style="font-size:14px; color:#555;">
-            Leave the fields below empty if you do not want to change your password.
-        </p>
+            <div class="divider"></div>
 
-        <label>New Password</label>
-        <input type="password" name="new_password">
+            <p class="helper-text">
+                Leave the fields below empty if you do not want to change your password.
+            </p>
 
-        <label>Confirm New Password</label>
-        <input type="password" name="confirm_password">
+            <label>New Password</label>
+            <input type="password" name="new_password">
 
-        <button type="submit">Save Changes</button>
-    </form>
+            <label>Confirm New Password</label>
+            <input type="password" name="confirm_password">
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
 </section>
 
 </body>
